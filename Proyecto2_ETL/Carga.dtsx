@@ -7,41 +7,25 @@
   DTS:CreatorName="DESKTOP-CN4HQIK\XPC"
   DTS:DTSID="{1498405D-2AE4-4D1B-B861-2AB901DED824}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
   DTS:LocaleID="3082"
   DTS:ObjectName="Carga"
   DTS:PackageType="5"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{4E0D65E6-7BB5-4266-970F-F8D086D0B1B1}">
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{9FC65E03-1A71-4400-876C-8CCDE831B75A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:ConnectionManagers>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}"
-      DTS:ObjectName="localhost.LaTejarena_DW">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LaTejarena_DW;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Carga-{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}localhost.LaTejarena_DW;Auto Translate=False;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{E9B2ECF8-9195-46E9-8416-B219BD7D310E}"
-      DTS:ObjectName="localhost.LaTejarena_OLTP">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LaTejarena_OLTP;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Carga-{E9B2ECF8-9195-46E9-8416-B219BD7D310E}localhost.LaTejarena_OLTP;Auto Translate=False;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-  </DTS:ConnectionManagers>
-  <DTS:Variables />
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{955322C3-36A6-4455-B37C-15FE4A7A9A6A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Variable">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
       DTS:refId="Package\carga incremental cdc"
@@ -294,8 +278,8 @@
               <connections>
                 <connection
                   refId="Package\carga incremental cdc\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -315,7 +299,7 @@
                       lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_llamada]" />
                     <inputColumn
                       refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[fecha]"
-                      cachedDataType="dbTimeStamp"
+                      cachedDataType="dbTimeStamp2"
                       cachedName="fecha"
                       externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[fecha]"
                       lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[fecha]" />
@@ -501,8 +485,8 @@
               <connections>
                 <connection
                   refId="Package\carga incremental cdc\OLE DB Destination 1.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -630,8 +614,8 @@ WHERE __$operation = 2;</property>
               <connections>
                 <connection
                   refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerID="{E9B2ECF8-9195-46E9-8416-B219BD7D310E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_OLTP]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -796,8 +780,8 @@ WHERE __$operation = 2;</property>
               <connections>
                 <connection
                   refId="Package\carga incremental cdc\OLE DB Source Llamadas.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerID="{E9B2ECF8-9195-46E9-8416-B219BD7D310E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_OLTP]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -817,7 +801,7 @@ WHERE __$operation = 2;</property>
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[fecha]"
-                      dataType="dbTimeStamp"
+                      dataType="dbTimeStamp2"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
@@ -914,7 +898,7 @@ WHERE __$operation = 2;</property>
                       name="id_llamada" />
                     <externalMetadataColumn
                       refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
-                      dataType="dbTimeStamp"
+                      dataType="dbTimeStamp2"
                       name="fecha" />
                     <externalMetadataColumn
                       refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
@@ -966,7 +950,7 @@ WHERE __$operation = 2;</property>
                       name="id_llamada" />
                     <outputColumn
                       refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[fecha]"
-                      dataType="dbTimeStamp"
+                      dataType="dbTimeStamp2"
                       lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[fecha]"
                       name="fecha" />
                     <outputColumn
@@ -1086,39 +1070,39 @@ WHERE __$operation = 2;</property>
       DTS:To="Package\carga incremental cdc" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
-<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
-<!--If you manually edit this section and make a mistake, you can delete it. -->
-<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
 <Objects
   Version="8">
-  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
   <Package
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="180,41.6"
+          Size="180,42"
           Id="Package\carga incremental cdc"
           TopLeft="446.923052504277,183.666665389472" />
         <NodeLayout
-          Size="152,41.6"
+          Size="157,42"
           Id="Package\truncate staging"
           TopLeft="461.666641442313,101.399999294877" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="537.294846973295,142.999999294877">
+          TopLeft="538.544846973295,143.399999294877">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,40.666666094595"
+              EndConnector="0,40.266666094595"
               Start="0,0"
-              End="0,33.166666094595">
+              End="0,32.766666094595">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,33.166666094595" />
+                    End="0,32.766666094595" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1136,39 +1120,29 @@ WHERE __$operation = 2;</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="200,41.6"
+          Size="162,42"
+          Id="Package\carga incremental cdc\Conditional Split 1"
+          TopLeft="556.818151394979,211.151513683194" />
+        <NodeLayout
+          Size="180,42"
+          Id="Package\carga incremental cdc\OLE DB Destination 1"
+          TopLeft="547.727242800775,317.515149307191" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\carga incremental cdc\OLE DB Destination"
+          TopLeft="293.939377879254,315.939391742391" />
+        <NodeLayout
+          Size="200,42"
           Id="Package\carga incremental cdc\OLE DB Source Llamadas"
           TopLeft="286.363632969483,87.3939380603607" />
         <NodeLayout
-          Size="153.6,41.6"
+          Size="154,42"
           Id="Package\carga incremental cdc\Conditional Split"
           TopLeft="309.090892202927,211.939392465594" />
-        <EdgeLayout
-          Id="Package\carga incremental cdc.Paths[OLE DB Source Output]"
-          TopLeft="386.127262586205,128.993938060361">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,82.9454544052331"
-              Start="0,0"
-              End="0,75.4454544052331">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,75.4454544052331" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\carga incremental cdc\OLE DB Destination"
-          TopLeft="293.939377879254,315.939391742391" />
+          Size="230,42"
+          Id="Package\carga incremental cdc\OLE DB Source Estado_llamada"
+          TopLeft="523.484819882899,86.6666660639975" />
         <EdgeLayout
           Id="Package\carga incremental cdc.Paths[solo inserts]"
           TopLeft="382.715135041091,253.539392465594">
@@ -1191,40 +1165,6 @@ WHERE __$operation = 2;</property>
             <mssgm:EdgeLabel
               BoundingBox="-25.60765625,22.5754879196486,51.2153125,9.7490234375"
               RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="229.6,41.6"
-          Id="Package\carga incremental cdc\OLE DB Source Estado_llamada"
-          TopLeft="523.484819882899,86.6666660639975" />
-        <NodeLayout
-          Size="162.4,41.6"
-          Id="Package\carga incremental cdc\Conditional Split 1"
-          TopLeft="556.818151394979,211.151513683194" />
-        <NodeLayout
-          Size="180,41.6"
-          Id="Package\carga incremental cdc\OLE DB Destination 1"
-          TopLeft="547.727242800775,317.515149307191" />
-        <EdgeLayout
-          Id="Package\carga incremental cdc.Paths[OLE DB Source Output1]"
-          TopLeft="638.151485638939,128.266666063997">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,82.8848476191964"
-              Start="0,0"
-              End="0,75.3848476191964">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,75.3848476191964" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1251,14 +1191,63 @@ WHERE __$operation = 2;</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\carga incremental cdc.Paths[OLE DB Source Output1]"
+          TopLeft="638.151485638939,128.266666063997">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,82.8848476191964"
+              Start="0,0"
+              End="0,75.3848476191964">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,75.3848476191964" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\carga incremental cdc.Paths[OLE DB Source Output]"
+          TopLeft="386.127262586205,128.993938060361">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,82.9454544052331"
+              Start="0,0"
+              End="0,75.4454544052331">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,75.4454544052331" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\carga incremental cdc\OLE DB Source Llamadas">
+    design-time-name="Package\carga incremental cdc\OLE DB Destination 1">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -1276,7 +1265,7 @@ WHERE __$operation = 2;</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\carga incremental cdc\OLE DB Source Estado_llamada">
+    design-time-name="Package\carga incremental cdc\OLE DB Source Llamadas">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1284,15 +1273,10 @@ WHERE __$operation = 2;</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\carga incremental cdc\OLE DB Destination 1">
+    design-time-name="Package\carga incremental cdc\OLE DB Source Estado_llamada">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

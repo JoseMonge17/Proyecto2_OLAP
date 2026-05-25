@@ -11,12 +11,1507 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="Transformaciones_Limpieza"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{4D72716C-57B3-44C8-AAB5-1B330BE275B0}">
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{2A369034-43D4-4D6F-A007-5E87521D7C48}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Insert fact_llamadas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{F1C2D8AB-34DF-4970-90BF-209266E24862}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Insert fact_llamadas"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.fact_llamadas (&#xA;    id_llamada,&#xA;    id_cliente,&#xA;    id_tiempo,&#xA;    id_extension,&#xA;    id_estado,&#xA;    duracion_total,&#xA;    tiempo_conversacion&#xA;)&#xA;SELECT&#xA;    l.id_llamada,&#xA;    l.id_cliente,&#xA;    dt.id_tiempo,&#xA;    l.id_extension,&#xA;    l.id_estado_llamada,&#xA;    l.duracion_total,&#xA;    l.tiempo_conversacion&#xA;FROM stg_proc.llamada l&#xA;INNER JOIN dbo.dim_tiempo dt&#xA;    ON dt.fecha = l.fecha&#xA;   AND dt.hora = l.hora&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.fact_llamadas f&#xA;    WHERE f.id_llamada = l.id_llamada&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Merge Dimensiones"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{A35B91A3-0C34-4129-A430-158EFF876DF8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Merge Dimensiones"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}"
+          SQLTask:SqlStatementSource="MERGE dbo.dim_cliente AS tgt&#xA;USING (&#xA;    SELECT id_cliente, nombre_completo, numero_telefono&#xA;    FROM stg_proc.cliente&#xA;) AS src&#xA;ON tgt.id_cliente = src.id_cliente&#xA;WHEN MATCHED THEN&#xA;    UPDATE SET &#xA;        tgt.nombre = src.nombre_completo,&#xA;        tgt.telefono = src.numero_telefono&#xA;WHEN NOT MATCHED THEN&#xA;    INSERT (id_cliente, nombre, telefono)&#xA;    VALUES (src.id_cliente, src.nombre_completo, src.numero_telefono);&#xA;&#xA;MERGE dbo.dim_extension AS tgt&#xA;USING (&#xA;    SELECT id_extension, numero_extension, descripcion&#xA;    FROM stg_proc.extension&#xA;) AS src&#xA;ON tgt.id_extension = src.id_extension&#xA;WHEN MATCHED THEN&#xA;    UPDATE SET&#xA;        tgt.numero = src.numero_extension,&#xA;        tgt.nombre = src.descripcion&#xA;WHEN NOT MATCHED THEN&#xA;    INSERT (id_extension, numero, nombre)&#xA;    VALUES (src.id_extension, src.numero_extension, src.descripcion);&#xA;&#xA;MERGE dbo.dim_estado AS tgt&#xA;USING (&#xA;    SELECT id_estado_llamada, nombre_estado&#xA;    FROM stg_proc.estado_llamada&#xA;) AS src&#xA;ON tgt.id_estado = src.id_estado_llamada&#xA;WHEN MATCHED THEN&#xA;    UPDATE SET&#xA;        tgt.nombre = src.nombre_estado&#xA;WHEN NOT MATCHED THEN&#xA;    INSERT (id_estado, nombre)&#xA;    VALUES (src.id_estado_llamada, src.nombre_estado);&#xA;&#xA;INSERT INTO dbo.dim_tiempo (&#xA;    fecha,&#xA;    hora,&#xA;    dia,&#xA;    mes,&#xA;    anio&#xA;)&#xA;SELECT DISTINCT&#xA;    src.fecha,&#xA;    src.hora,&#xA;    DAY(src.fecha) AS dia,&#xA;    MONTH(src.fecha) AS mes,&#xA;    YEAR(src.fecha) AS anio&#xA;FROM stg_proc.llamada src&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.dim_tiempo dt&#xA;    WHERE dt.fecha = src.fecha&#xA;      AND dt.hora = src.hora&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transformar Clientes"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{4755D695-A35F-4546-9A33-38FDCF961DA2}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transformar Clientes"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Transformar Clientes\Destination stg_proc_clientes"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination stg_proc_clientes"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg_proc].[cliente]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Clientes\Destination stg_proc_clientes.Connections[OleDbConnection]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input].Columns[id_cliente]"
+                      cachedDataType="i4"
+                      cachedName="id_cliente"
+                      externalMetadataColumnId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input].ExternalColumns[id_cliente]"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].Columns[id_cliente]" />
+                    <inputColumn
+                      refId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input].Columns[nombre_completo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="150"
+                      cachedName="nombre_completo"
+                      externalMetadataColumnId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input].ExternalColumns[nombre_completo]"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].Columns[nombre_completo]" />
+                    <inputColumn
+                      refId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input].Columns[numero_telefono]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="numero_telefono"
+                      externalMetadataColumnId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input].ExternalColumns[numero_telefono]"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].Columns[numero_telefono]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input].ExternalColumns[id_cliente]"
+                      dataType="i4"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input].ExternalColumns[nombre_completo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="nombre_completo" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input].ExternalColumns[numero_telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="numero_telefono" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Clientes\Destination stg_proc_clientes.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Destination stg_proc_clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Clientes\Destination stg_proc_clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Destination stg_proc_clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Clientes\Destination stg_proc_clientes.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Clientes\Source stg_clientes"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source stg_clientes"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    c.id_cliente,
+    LTRIM(RTRIM(c.nombre_completo)) AS nombre_completo,
+    LTRIM(RTRIM(tc.numero_telefono)) AS numero_telefono
+FROM stg.cliente c
+INNER JOIN stg.telefono_cliente tc
+    ON c.id_cliente = tc.id_cliente
+WHERE tc.activo = 1
+  AND tc.principal = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Clientes\Source stg_clientes.Connections[OleDbConnection]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].Columns[id_cliente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].ExternalColumns[id_cliente]"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].Columns[id_cliente]"
+                      name="id_cliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].Columns[nombre_completo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].ExternalColumns[nombre_completo]"
+                      length="150"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].Columns[nombre_completo]"
+                      name="nombre_completo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].Columns[numero_telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].ExternalColumns[numero_telefono]"
+                      length="25"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].Columns[numero_telefono]"
+                      name="numero_telefono"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].ExternalColumns[id_cliente]"
+                      dataType="i4"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].ExternalColumns[nombre_completo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="nombre_completo" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output].ExternalColumns[numero_telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="numero_telefono" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[id_cliente]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[id_cliente]"
+                      name="id_cliente" />
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[nombre_completo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[nombre_completo]"
+                      name="nombre_completo" />
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[numero_telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[numero_telefono]"
+                      name="numero_telefono" />
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Transformar Clientes.Paths[OLE DB Source Output]"
+              endId="Package\Transformar Clientes\Destination stg_proc_clientes.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Transformar Clientes\Source stg_clientes.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transformar Estado"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{fb84a73b-20da-4756-9d0e-0903817f9c82}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transformar Estado"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Transformar Estado\Destination stg_proc_estado"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination stg_proc_estado"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg_proc].[estado_llamada]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Estado\Destination stg_proc_estado.Connections[OleDbConnection]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transformar Estado\Destination stg_proc_estado.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar Estado\Destination stg_proc_estado.Inputs[OLE DB Destination Input].Columns[id_estado_llamada]"
+                      cachedDataType="i4"
+                      cachedName="id_estado_llamada"
+                      externalMetadataColumnId="Package\Transformar Estado\Destination stg_proc_estado.Inputs[OLE DB Destination Input].ExternalColumns[id_estado_llamada]"
+                      lineageId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].Columns[id_estado_llamada]" />
+                    <inputColumn
+                      refId="Package\Transformar Estado\Destination stg_proc_estado.Inputs[OLE DB Destination Input].Columns[nombre_estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="nombre_estado"
+                      externalMetadataColumnId="Package\Transformar Estado\Destination stg_proc_estado.Inputs[OLE DB Destination Input].ExternalColumns[nombre_estado]"
+                      lineageId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].Columns[nombre_estado]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Estado\Destination stg_proc_estado.Inputs[OLE DB Destination Input].ExternalColumns[id_estado_llamada]"
+                      dataType="i4"
+                      name="id_estado_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Estado\Destination stg_proc_estado.Inputs[OLE DB Destination Input].ExternalColumns[nombre_estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="nombre_estado" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Estado\Destination stg_proc_estado.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transformar Estado\Destination stg_proc_estado.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Estado\Destination stg_proc_estado.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Estado\Destination stg_proc_estado.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Estado\Destination stg_proc_estado.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Estado\Destination stg_proc_estado.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Estado\Source stg_estado"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source stg_estado"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    id_estado_llamada,
+    LTRIM(RTRIM(nombre_estado)) AS nombre_estado
+FROM stg.estado_llamada;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Estado\Source stg_estado.Connections[OleDbConnection]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].Columns[id_estado_llamada]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
+                      lineageId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].Columns[id_estado_llamada]"
+                      name="id_estado_llamada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].Columns[nombre_estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].ExternalColumns[nombre_estado]"
+                      length="45"
+                      lineageId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].Columns[nombre_estado]"
+                      name="nombre_estado"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
+                      dataType="i4"
+                      name="id_estado_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output].ExternalColumns[nombre_estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="nombre_estado" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Error Output].Columns[id_estado_llamada]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Error Output].Columns[id_estado_llamada]"
+                      name="id_estado_llamada" />
+                    <outputColumn
+                      refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Error Output].Columns[nombre_estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Error Output].Columns[nombre_estado]"
+                      name="nombre_estado" />
+                    <outputColumn
+                      refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Transformar Estado.Paths[OLE DB Source Output]"
+              endId="Package\Transformar Estado\Destination stg_proc_estado.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Transformar Estado\Source stg_estado.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transformar Extensión"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{0f5f5cad-ca09-4afb-a547-6c63b6826a4b}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transformar Extensión"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Transformar Extensión\Destination stg_proc_extension"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination stg_proc_extension"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg_proc].[extension]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Extensión\Destination stg_proc_extension.Connections[OleDbConnection]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input].Columns[id_extension]"
+                      cachedDataType="i4"
+                      cachedName="id_extension"
+                      externalMetadataColumnId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input].ExternalColumns[id_extension]"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].Columns[id_extension]" />
+                    <inputColumn
+                      refId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input].Columns[numero_extension]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="numero_extension"
+                      externalMetadataColumnId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input].ExternalColumns[numero_extension]"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].Columns[numero_extension]" />
+                    <inputColumn
+                      refId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input].Columns[descripcion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="descripcion"
+                      externalMetadataColumnId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input].ExternalColumns[descripcion]"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].Columns[descripcion]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input].ExternalColumns[id_extension]"
+                      dataType="i4"
+                      name="id_extension" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input].ExternalColumns[numero_extension]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="numero_extension" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input].ExternalColumns[descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="descripcion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Extensión\Destination stg_proc_extension.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Destination stg_proc_extension.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Extensión\Destination stg_proc_extension.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Destination stg_proc_extension.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Extensión\Destination stg_proc_extension.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Extensión\Source stg_extension"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source stg_extension"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    id_extension,
+    LTRIM(RTRIM(numero_extension)) AS numero_extension,
+    NULLIF(LTRIM(RTRIM(descripcion)), '') AS descripcion
+FROM stg.extension
+WHERE activa = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Extensión\Source stg_extension.Connections[OleDbConnection]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].Columns[id_extension]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].ExternalColumns[id_extension]"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].Columns[id_extension]"
+                      name="id_extension"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].Columns[numero_extension]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].ExternalColumns[numero_extension]"
+                      length="25"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].Columns[numero_extension]"
+                      name="numero_extension"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].Columns[descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].ExternalColumns[descripcion]"
+                      length="100"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].Columns[descripcion]"
+                      name="descripcion"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].ExternalColumns[id_extension]"
+                      dataType="i4"
+                      name="id_extension" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].ExternalColumns[numero_extension]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="numero_extension" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output].ExternalColumns[descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="descripcion" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[id_extension]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[id_extension]"
+                      name="id_extension" />
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[numero_extension]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[numero_extension]"
+                      name="numero_extension" />
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[descripcion]"
+                      name="descripcion" />
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Transformar Extensión.Paths[OLE DB Source Output]"
+              endId="Package\Transformar Extensión\Destination stg_proc_extension.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Transformar Extensión\Source stg_extension.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transformar llamada"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{bc4bdcfd-1371-45fe-8b5b-52a572d62b36}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transformar llamada"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Transformar llamada\Destination stg_proc_llamadas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination stg_proc_llamadas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg_proc].[llamada]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar llamada\Destination stg_proc_llamadas.Connections[OleDbConnection]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].Columns[id_cliente]"
+                      cachedDataType="i4"
+                      cachedName="id_cliente"
+                      externalMetadataColumnId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[id_cliente]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_cliente]" />
+                    <inputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].Columns[id_llamada]"
+                      cachedDataType="i8"
+                      cachedName="id_llamada"
+                      externalMetadataColumnId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[id_llamada]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_llamada]" />
+                    <inputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].Columns[fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="fecha"
+                      externalMetadataColumnId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[fecha]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[fecha]" />
+                    <inputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].Columns[hora]"
+                      cachedDataType="i4"
+                      cachedName="hora"
+                      externalMetadataColumnId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[hora]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[hora]" />
+                    <inputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].Columns[id_extension]"
+                      cachedDataType="i4"
+                      cachedName="id_extension"
+                      externalMetadataColumnId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[id_extension]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_extension]" />
+                    <inputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].Columns[id_estado_llamada]"
+                      cachedDataType="i4"
+                      cachedName="id_estado_llamada"
+                      externalMetadataColumnId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[id_estado_llamada]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_estado_llamada]" />
+                    <inputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].Columns[duracion_total]"
+                      cachedDataType="i2"
+                      cachedName="duracion_total"
+                      externalMetadataColumnId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[duracion_total]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[duracion_total]" />
+                    <inputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].Columns[tiempo_conversacion]"
+                      cachedDataType="i2"
+                      cachedName="tiempo_conversacion"
+                      externalMetadataColumnId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[tiempo_conversacion]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[tiempo_conversacion]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[id_cliente]"
+                      dataType="i4"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[id_llamada]"
+                      dataType="i8"
+                      name="id_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[fecha]"
+                      dataType="dbDate"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[hora]"
+                      dataType="i4"
+                      name="hora" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[id_extension]"
+                      dataType="i4"
+                      name="id_extension" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[id_estado_llamada]"
+                      dataType="i4"
+                      name="id_estado_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[duracion_total]"
+                      dataType="i2"
+                      name="duracion_total" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input].ExternalColumns[tiempo_conversacion]"
+                      dataType="i2"
+                      name="tiempo_conversacion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar llamada\Destination stg_proc_llamadas.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar llamada\Destination stg_proc_llamadas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Destination stg_proc_llamadas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar llamada\Destination stg_proc_llamadas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar llamada\Source stg_llamadas"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source stg_llamadas"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    l.id_llamada,
+    tc.id_cliente,
+    CAST(l.fecha AS DATE) AS fecha,
+    DATEPART(HOUR, l.fecha) AS hora,
+    ISNULL(l.id_extension_destino, l.id_extension_origen) AS id_extension,
+    l.id_estado_llamada,
+    CAST(l.duracion_seg AS SMALLINT) AS duracion_total,
+    CAST(l.tiempo_conversacion_seg AS SMALLINT) AS tiempo_conversacion
+FROM stg.llamada l
+LEFT JOIN stg.telefono_cliente tc
+    ON l.id_telefono_cliente = tc.id_telefono_cliente
+WHERE l.duracion_seg &gt;= 0
+  AND l.tiempo_conversacion_seg &gt;= 0
+  AND l.duracion_seg &gt;= l.tiempo_conversacion_seg
+  AND ISNULL(l.id_extension_destino, l.id_extension_origen) IS NOT NULL;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar llamada\Source stg_llamadas.Connections[OleDbConnection]"
+                  connectionManagerID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_cliente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_cliente]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_cliente]"
+                      name="id_cliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_llamada]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_llamada]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_llamada]"
+                      name="id_llamada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[fecha]"
+                      name="fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[hora]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[hora]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[hora]"
+                      name="hora"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_extension]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_extension]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_extension]"
+                      name="id_extension"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_estado_llamada]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[id_estado_llamada]"
+                      name="id_estado_llamada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[duracion_total]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[duracion_total]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[duracion_total]"
+                      name="duracion_total"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[tiempo_conversacion]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[tiempo_conversacion]"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].Columns[tiempo_conversacion]"
+                      name="tiempo_conversacion"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_cliente]"
+                      dataType="i4"
+                      name="id_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_llamada]"
+                      dataType="i8"
+                      name="id_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
+                      dataType="dbDate"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[hora]"
+                      dataType="i4"
+                      name="hora" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_extension]"
+                      dataType="i4"
+                      name="id_extension" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
+                      dataType="i4"
+                      name="id_estado_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[duracion_total]"
+                      dataType="i2"
+                      name="duracion_total" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output].ExternalColumns[tiempo_conversacion]"
+                      dataType="i2"
+                      name="tiempo_conversacion" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[id_llamada]"
+                      dataType="i8"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[id_llamada]"
+                      name="id_llamada" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[id_cliente]"
+                      dataType="i4"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[id_cliente]"
+                      name="id_cliente" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[fecha]"
+                      name="fecha" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[hora]"
+                      dataType="i4"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[hora]"
+                      name="hora" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[id_extension]"
+                      dataType="i4"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[id_extension]"
+                      name="id_extension" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[id_estado_llamada]"
+                      dataType="i4"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[id_estado_llamada]"
+                      name="id_estado_llamada" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[duracion_total]"
+                      dataType="i2"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[duracion_total]"
+                      name="duracion_total" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[tiempo_conversacion]"
+                      dataType="i2"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[tiempo_conversacion]"
+                      name="tiempo_conversacion" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Transformar llamada.Paths[OLE DB Source Output]"
+              endId="Package\Transformar llamada\Destination stg_proc_llamadas.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Transformar llamada\Source stg_llamadas.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate STG_PROC"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2cdec0be-e4bd-4178-90d1-a206c38f8552}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate STG_PROC"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg_proc.llamada;&#xA;TRUNCATE TABLE stg_proc.cliente;&#xA;TRUNCATE TABLE stg_proc.extension;&#xA;TRUNCATE TABLE stg_proc.estado_llamada;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{099A6371-9E21-4B4E-8685-FC0364AC8D47}"
+      DTS:From="Package\Truncate STG_PROC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Transformar Clientes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{7E4D98FE-90CA-4BE5-BA00-039651DDA249}"
+      DTS:From="Package\Transformar Clientes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Transformar Extensión" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{DCD8C66E-2152-4E27-A526-ACE089237301}"
+      DTS:From="Package\Transformar Extensión"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 2"
+      DTS:To="Package\Transformar Estado" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{605B2273-DF0F-4329-A94C-F3425DAE9D33}"
+      DTS:From="Package\Transformar Estado"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 3"
+      DTS:To="Package\Transformar llamada" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{BC036945-7155-4F65-A8D9-975E12F7A635}"
+      DTS:From="Package\Transformar llamada"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 4"
+      DTS:To="Package\Merge Dimensiones" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{3EFFA85D-1B8D-4237-A303-4DD012B35469}"
+      DTS:From="Package\Merge Dimensiones"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 5"
+      DTS:To="Package\Insert fact_llamadas" />
+  </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
 <!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
@@ -24,5 +1519,409 @@
 <Objects
   Version="8">
   <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="186,42"
+          Id="Package\Truncate STG_PROC"
+          TopLeft="111,32" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\Transformar Clientes"
+          TopLeft="117,122" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="206,74">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48"
+              Start="0,0"
+              End="0,40.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="190,42"
+          Id="Package\Transformar Extensión"
+          TopLeft="112,202" />
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Transformar Estado"
+          TopLeft="117,304" />
+        <NodeLayout
+          Size="180,42"
+          Id="Package\Transformar llamada"
+          TopLeft="115,403" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="207.5,164">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 2]"
+          TopLeft="206,244">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 3]"
+          TopLeft="205,346">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57"
+              Start="0,0"
+              End="0,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Merge Dimensiones"
+          TopLeft="116,495" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 4]"
+          TopLeft="204.75,445">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50"
+              Start="0,0"
+              End="0,42.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Insert fact_llamadas"
+          TopLeft="353,496" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 5]"
+          TopLeft="293,516.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="60,0"
+              Start="0,0"
+              End="52.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="52.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Transformar Clientes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="223,42"
+          Id="Package\Transformar Clientes\Destination stg_proc_clientes"
+          TopLeft="32.575744909771,291.54545368203" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\Transformar Clientes\Source stg_clientes"
+          TopLeft="59,61" />
+        <EdgeLayout
+          Id="Package\Transformar Clientes.Paths[OLE DB Source Output]"
+          TopLeft="145.287872454886,103">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,188.54545368203"
+              Start="0,0"
+              End="0,181.04545368203">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,181.04545368203" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Clientes\Destination stg_proc_clientes">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Clientes\Source stg_clientes">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Transformar Extensión">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="232,42"
+          Id="Package\Transformar Extensión\Destination stg_proc_extension"
+          TopLeft="66.575744909771,289.54545368203" />
+        <NodeLayout
+          Size="185,42"
+          Id="Package\Transformar Extensión\Source stg_extension"
+          TopLeft="87,59" />
+        <EdgeLayout
+          Id="Package\Transformar Extensión.Paths[OLE DB Source Output]"
+          TopLeft="181.037872454886,101">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,188.54545368203"
+              Start="0,0"
+              End="0,181.04545368203">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,181.04545368203" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Extensión\Destination stg_proc_extension">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Extensión\Source stg_extension">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Transformar Estado">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="218,42"
+          Id="Package\Transformar Estado\Destination stg_proc_estado"
+          TopLeft="66.575744909771,289.54545368203" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Transformar Estado\Source stg_estado"
+          TopLeft="96,60" />
+        <EdgeLayout
+          Id="Package\Transformar Estado.Paths[OLE DB Source Output]"
+          TopLeft="178.537872454886,102">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,187.54545368203"
+              Start="0,0"
+              End="0,180.04545368203">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,180.04545368203" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Estado\Destination stg_proc_estado">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Estado\Source stg_estado">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Transformar llamada">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="229,42"
+          Id="Package\Transformar llamada\Destination stg_proc_llamadas"
+          TopLeft="66.575744909771,289.54545368203" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\Transformar llamada\Source stg_llamadas"
+          TopLeft="88,62" />
+        <EdgeLayout
+          Id="Package\Transformar llamada.Paths[OLE DB Source Output]"
+          TopLeft="180.037872454886,104">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,185.54545368203"
+              Start="0,0"
+              End="0,178.04545368203">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,178.04545368203" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar llamada\Destination stg_proc_llamadas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar llamada\Source stg_llamadas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

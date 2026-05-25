@@ -1,0 +1,14 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.LaTejarena_DW"
+  DTS:DTSID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}"
+  DTS:CreationName="OLEDB">
+  <DTS:PropertyExpression
+    DTS:Name="ConnectByProxy">@[$Project::LocalhostLaTejarena_DW_ConnectByProxy]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=LaTejarena_DW;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Carga-{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}localhost.LaTejarena_DW;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
