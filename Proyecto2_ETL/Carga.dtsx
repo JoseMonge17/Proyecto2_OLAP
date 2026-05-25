@@ -7,22 +7,1294 @@
   DTS:CreatorName="DESKTOP-CN4HQIK\XPC"
   DTS:DTSID="{1498405D-2AE4-4D1B-B861-2AB901DED824}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="3082"
   DTS:ObjectName="Carga"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{3D35A2D2-D271-4128-BF97-19307D45785B}">
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{4E0D65E6-7BB5-4266-970F-F8D086D0B1B1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}"
+      DTS:ObjectName="localhost.LaTejarena_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LaTejarena_DW;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Carga-{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}localhost.LaTejarena_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E9B2ECF8-9195-46E9-8416-B219BD7D310E}"
+      DTS:ObjectName="localhost.LaTejarena_OLTP">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LaTejarena_OLTP;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Carga-{E9B2ECF8-9195-46E9-8416-B219BD7D310E}localhost.LaTejarena_OLTP;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\carga incremental cdc"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{1C5D04FB-9D2B-44D8-A738-2AB87E7734E1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="carga incremental cdc"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\carga incremental cdc\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\carga incremental cdc\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\carga incremental cdc\Conditional Split.Inputs[Conditional Split Input].Columns[__$operation]"
+                      cachedDataType="i4"
+                      cachedName="__$operation"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[__$operation]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\carga incremental cdc\Conditional Split.Outputs[solo inserts]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="solo inserts"
+                  synchronousInputId="Package\carga incremental cdc\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[__$operation]} == 2</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">__$operation == 2</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\carga incremental cdc\Conditional Split.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\carga incremental cdc\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\carga incremental cdc\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\carga incremental cdc\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\carga incremental cdc\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\carga incremental cdc\Conditional Split 1"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\carga incremental cdc\Conditional Split 1.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\carga incremental cdc\Conditional Split 1.Inputs[Conditional Split Input].Columns[__$operation]"
+                      cachedDataType="i4"
+                      cachedName="__$operation"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[__$operation]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\carga incremental cdc\Conditional Split 1.Outputs[sollo inserts]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="sollo inserts"
+                  synchronousInputId="Package\carga incremental cdc\Conditional Split 1.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[__$operation]} == 2</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">__$operation == 2</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\carga incremental cdc\Conditional Split 1.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\carga incremental cdc\Conditional Split 1.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\carga incremental cdc\Conditional Split 1.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\carga incremental cdc\Conditional Split 1.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\carga incremental cdc\Conditional Split 1.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\Conditional Split 1.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\Conditional Split 1.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\Conditional Split 1.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\carga incremental cdc\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[llamada]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\carga incremental cdc\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[id_llamada]"
+                      cachedDataType="i8"
+                      cachedName="id_llamada"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_llamada]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[fecha]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="fecha"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[fecha]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[fecha]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[id_estado_llamada]"
+                      cachedDataType="i4"
+                      cachedName="id_estado_llamada"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_estado_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_estado_llamada]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[id_contexto_llamada]"
+                      cachedDataType="i4"
+                      cachedName="id_contexto_llamada"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_contexto_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_contexto_llamada]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[id_aplicacion_llamada]"
+                      cachedDataType="i4"
+                      cachedName="id_aplicacion_llamada"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_aplicacion_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_aplicacion_llamada]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[id_telefono_cliente]"
+                      cachedDataType="i4"
+                      cachedName="id_telefono_cliente"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_telefono_cliente]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_telefono_cliente]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[id_extension_origen]"
+                      cachedDataType="i4"
+                      cachedName="id_extension_origen"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_extension_origen]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_extension_origen]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[id_extension_destino]"
+                      cachedDataType="i4"
+                      cachedName="id_extension_destino"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_extension_destino]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_extension_destino]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[duracion_seg]"
+                      cachedDataType="i4"
+                      cachedName="duracion_seg"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[duracion_seg]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[duracion_seg]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[tiempo_conversacion_seg]"
+                      cachedDataType="i4"
+                      cachedName="tiempo_conversacion_seg"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[tiempo_conversacion_seg]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[tiempo_conversacion_seg]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_llamada]"
+                      dataType="i8"
+                      name="id_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[fecha]"
+                      dataType="dbTimeStamp"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_estado_llamada]"
+                      dataType="i4"
+                      name="id_estado_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_contexto_llamada]"
+                      dataType="i4"
+                      name="id_contexto_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_aplicacion_llamada]"
+                      dataType="i4"
+                      name="id_aplicacion_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_telefono_cliente]"
+                      dataType="i4"
+                      name="id_telefono_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_extension_origen]"
+                      dataType="i4"
+                      name="id_extension_origen" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[id_extension_destino]"
+                      dataType="i4"
+                      name="id_extension_destino" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[duracion_seg]"
+                      dataType="i4"
+                      name="duracion_seg" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[tiempo_conversacion_seg]"
+                      dataType="i4"
+                      name="tiempo_conversacion_seg" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[fecha_carga]"
+                      dataType="dbTimeStamp2"
+                      name="fecha_carga" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\carga incremental cdc\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\carga incremental cdc\OLE DB Destination 1"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination 1"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg_proc].[estado_llamada]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\carga incremental cdc\OLE DB Destination 1.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\carga incremental cdc\OLE DB Destination 1.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[id_estado_llamada]"
+                      cachedDataType="i4"
+                      cachedName="id_estado_llamada"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[id_estado_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[id_estado_llamada]" />
+                    <inputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[nombre_estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="nombre_estado"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[nombre_estado]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[nombre_estado]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[id_estado_llamada]"
+                      dataType="i4"
+                      name="id_estado_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[nombre_estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="nombre_estado" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\carga incremental cdc\OLE DB Destination 1.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\carga incremental cdc\OLE DB Destination 1.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\carga incremental cdc\OLE DB Source Estado_llamada"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source Estado_llamada"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">DECLARE @from_lsn BINARY(10), @to_lsn BINARY(10);
+
+SET @from_lsn = sys.fn_cdc_get_min_lsn('dbo_estado_llamada');
+SET @to_lsn   = sys.fn_cdc_get_max_lsn();
+
+SELECT
+    id_estado_llamada,
+    nombre_estado,
+    __$operation
+FROM cdc.fn_cdc_get_all_changes_dbo_estado_llamada(@from_lsn, @to_lsn, 'all')
+WHERE __$operation = 2;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[id_estado_llamada]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[id_estado_llamada]"
+                      name="id_estado_llamada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[nombre_estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].ExternalColumns[nombre_estado]"
+                      length="45"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[nombre_estado]"
+                      name="nombre_estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[__$operation]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].Columns[__$operation]"
+                      name="__$operation"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
+                      dataType="i4"
+                      name="id_estado_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].ExternalColumns[nombre_estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="nombre_estado" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                      dataType="i4"
+                      name="__$operation" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[id_estado_llamada]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[id_estado_llamada]"
+                      name="id_estado_llamada" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[nombre_estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[nombre_estado]"
+                      name="nombre_estado" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                      name="__$operation" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\carga incremental cdc\OLE DB Source Llamadas"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source Llamadas"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">DECLARE @from_lsn BINARY(10), @to_lsn BINARY(10);
+
+SET @from_lsn = sys.fn_cdc_get_min_lsn('dbo_llamada');
+SET @to_lsn   = sys.fn_cdc_get_max_lsn();
+
+SELECT
+    id_llamada,
+    fecha,
+    id_estado_llamada,
+    id_contexto_llamada,
+    id_aplicacion_llamada,
+    id_telefono_cliente,
+    id_extension_origen,
+    id_extension_destino,
+    duracion_seg,
+    tiempo_conversacion_seg,
+    __$operation
+FROM cdc.fn_cdc_get_all_changes_dbo_llamada(@from_lsn, @to_lsn, 'all')
+WHERE __$operation = 2;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\carga incremental cdc\OLE DB Source Llamadas.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_llamada]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_llamada]"
+                      name="id_llamada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[fecha]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[fecha]"
+                      name="fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_estado_llamada]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_estado_llamada]"
+                      name="id_estado_llamada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_contexto_llamada]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_contexto_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_contexto_llamada]"
+                      name="id_contexto_llamada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_aplicacion_llamada]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_aplicacion_llamada]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_aplicacion_llamada]"
+                      name="id_aplicacion_llamada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_telefono_cliente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_telefono_cliente]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_telefono_cliente]"
+                      name="id_telefono_cliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_extension_origen]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_extension_origen]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_extension_origen]"
+                      name="id_extension_origen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_extension_destino]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_extension_destino]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[id_extension_destino]"
+                      name="id_extension_destino"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[duracion_seg]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[duracion_seg]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[duracion_seg]"
+                      name="duracion_seg"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[tiempo_conversacion_seg]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[tiempo_conversacion_seg]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[tiempo_conversacion_seg]"
+                      name="tiempo_conversacion_seg"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[__$operation]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].Columns[__$operation]"
+                      name="__$operation"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_llamada]"
+                      dataType="i8"
+                      name="id_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
+                      dataType="dbTimeStamp"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
+                      dataType="i4"
+                      name="id_estado_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_contexto_llamada]"
+                      dataType="i4"
+                      name="id_contexto_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_aplicacion_llamada]"
+                      dataType="i4"
+                      name="id_aplicacion_llamada" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_telefono_cliente]"
+                      dataType="i4"
+                      name="id_telefono_cliente" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_extension_origen]"
+                      dataType="i4"
+                      name="id_extension_origen" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[id_extension_destino]"
+                      dataType="i4"
+                      name="id_extension_destino" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[duracion_seg]"
+                      dataType="i4"
+                      name="duracion_seg" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[tiempo_conversacion_seg]"
+                      dataType="i4"
+                      name="tiempo_conversacion_seg" />
+                    <externalMetadataColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output].ExternalColumns[__$operation]"
+                      dataType="i4"
+                      name="__$operation" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_llamada]"
+                      dataType="i8"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_llamada]"
+                      name="id_llamada" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[fecha]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[fecha]"
+                      name="fecha" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_estado_llamada]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_estado_llamada]"
+                      name="id_estado_llamada" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_contexto_llamada]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_contexto_llamada]"
+                      name="id_contexto_llamada" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_aplicacion_llamada]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_aplicacion_llamada]"
+                      name="id_aplicacion_llamada" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_telefono_cliente]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_telefono_cliente]"
+                      name="id_telefono_cliente" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_extension_origen]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_extension_origen]"
+                      name="id_extension_origen" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_extension_destino]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[id_extension_destino]"
+                      name="id_extension_destino" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[duracion_seg]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[duracion_seg]"
+                      name="duracion_seg" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[tiempo_conversacion_seg]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[tiempo_conversacion_seg]"
+                      name="tiempo_conversacion_seg" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[__$operation]"
+                      name="__$operation" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\carga incremental cdc.Paths[OLE DB Source Output]"
+              endId="Package\carga incremental cdc\Conditional Split.Inputs[Conditional Split Input]"
+              name="OLE DB Source Output"
+              startId="Package\carga incremental cdc\OLE DB Source Llamadas.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\carga incremental cdc.Paths[OLE DB Source Output1]"
+              endId="Package\carga incremental cdc\Conditional Split 1.Inputs[Conditional Split Input]"
+              name="OLE DB Source Output"
+              startId="Package\carga incremental cdc\OLE DB Source Estado_llamada.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\carga incremental cdc.Paths[sollo inserts]"
+              endId="Package\carga incremental cdc\OLE DB Destination 1.Inputs[OLE DB Destination Input]"
+              name="sollo inserts"
+              startId="Package\carga incremental cdc\Conditional Split 1.Outputs[sollo inserts]" />
+            <path
+              refId="Package\carga incremental cdc.Paths[solo inserts]"
+              endId="Package\carga incremental cdc\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="solo inserts"
+              startId="Package\carga incremental cdc\Conditional Split.Outputs[solo inserts]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\truncate staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2CD80865-5C47-4C41-853A-F3A8A279D44A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="truncate staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{72330A4D-42A2-4601-A9DA-C90C2A7B1B17}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.llamada;&#xA;TRUNCATE TABLE stg.estado_llamada;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{0E573D13-6E19-4061-A07D-AB9CD06B07EF}"
+      DTS:From="Package\truncate staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\carga incremental cdc" />
+  </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
-<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
-<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
-<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
 <Objects
   Version="8">
-  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\carga incremental cdc"
+          TopLeft="446.923052504277,183.666665389472" />
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\truncate staging"
+          TopLeft="461.666641442313,101.399999294877" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="537.294846973295,142.999999294877">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.666666094595"
+              Start="0,0"
+              End="0,33.166666094595">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.166666094595" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\carga incremental cdc">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="200,41.6"
+          Id="Package\carga incremental cdc\OLE DB Source Llamadas"
+          TopLeft="286.363632969483,87.3939380603607" />
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\carga incremental cdc\Conditional Split"
+          TopLeft="309.090892202927,211.939392465594" />
+        <EdgeLayout
+          Id="Package\carga incremental cdc.Paths[OLE DB Source Output]"
+          TopLeft="386.127262586205,128.993938060361">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,82.9454544052331"
+              Start="0,0"
+              End="0,75.4454544052331">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,75.4454544052331" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\carga incremental cdc\OLE DB Destination"
+          TopLeft="293.939377879254,315.939391742391" />
+        <EdgeLayout
+          Id="Package\carga incremental cdc.Paths[solo inserts]"
+          TopLeft="382.715135041091,253.539392465594">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,62.3999992767971"
+              Start="0,0"
+              End="0,54.8999992767971">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.8999992767971" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-25.60765625,22.5754879196486,51.2153125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="229.6,41.6"
+          Id="Package\carga incremental cdc\OLE DB Source Estado_llamada"
+          TopLeft="523.484819882899,86.6666660639975" />
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\carga incremental cdc\Conditional Split 1"
+          TopLeft="556.818151394979,211.151513683194" />
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\carga incremental cdc\OLE DB Destination 1"
+          TopLeft="547.727242800775,317.515149307191" />
+        <EdgeLayout
+          Id="Package\carga incremental cdc.Paths[OLE DB Source Output1]"
+          TopLeft="638.151485638939,128.266666063997">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,82.8848476191964"
+              Start="0,0"
+              End="0,75.3848476191964">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,75.3848476191964" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\carga incremental cdc.Paths[sollo inserts]"
+          TopLeft="637.872697097877,252.751513683194">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,64.7636356239969"
+              Start="0,0"
+              End="0,57.2636356239969">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.2636356239969" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-26.75265625,23.7573060932485,53.5053125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\carga incremental cdc\OLE DB Source Llamadas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\carga incremental cdc\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\carga incremental cdc\OLE DB Source Estado_llamada">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\carga incremental cdc\OLE DB Destination 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
