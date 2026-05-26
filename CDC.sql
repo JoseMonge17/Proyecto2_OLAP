@@ -1,0 +1,51 @@
+USE LaTejarena_OLTP;
+GO
+EXEC sys.sp_cdc_enable_db;
+GO
+
+USE LaTejarena_OLTP;
+GO
+SELECT name, is_cdc_enabled FROM sys.databases WHERE name = 'LaTejarena_OLTP';
+
+EXEC sys.sp_cdc_enable_table
+	@source_schema      = N'dbo',
+	@source_name        = N'llamada',
+	@role_name          = N'cdc_reader',
+	@supports_net_changes = 0;
+GO
+EXEC sys.sp_cdc_enable_table
+	@source_schema      = N'dbo',
+	@source_name        = N'estado_llamada',
+	@role_name          = N'cdc_reader',
+	@supports_net_changes = 0;
+GO
+
+
+USE LaTejarena_OLTP;
+GO
+INSERT INTO dbo.estado_llamada (nombre_estado)
+VALUES ('CDC_Test1'), ('CDC_Test2');
+GO
+INSERT INTO dbo.llamada
+(fecha, id_estado_llamada, id_contexto_llamada, id_aplicacion_llamada,id_telefono_cliente, id_extension_origen, id_extension_destino,duracion_seg, tiempo_conversacion_seg)
+VALUES
+	(GETDATE(), 1002, 4, 5, 1, 2, 6, 180, 175),
+	(GETDATE(), 1003, 3, 8, 5, 3, 1, 45, 0);
+GO
+
+USE LaTejarena_OLTP;
+GO
+DECLARE @from_lsn BINARY(10), @to_lsn BINARY(10);
+SET @from_lsn = sys.fn_cdc_get_min_lsn('dbo_estado_llamada');
+SET @to_lsn   = sys.fn_cdc_get_max_lsn();
+SELECT *
+	FROM cdc.fn_cdc_get_all_changes_dbo_estado_llamada(@from_lsn, @to_lsn, 'all')
+	WHERE __$operation = 2;
+GO
+DECLARE @from_lsn2 BINARY(10), @to_lsn2 BINARY(10);
+SET @from_lsn2 = sys.fn_cdc_get_min_lsn('dbo_llamada');
+SET @to_lsn2   = sys.fn_cdc_get_max_lsn();
+SELECT *
+FROM cdc.fn_cdc_get_all_changes_dbo_llamada(@from_lsn2, @to_lsn2, 'all')
+WHERE __$operation = 2;
+GO
