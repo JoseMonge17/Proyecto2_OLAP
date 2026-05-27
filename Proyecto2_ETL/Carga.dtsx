@@ -7,27 +7,15 @@
   DTS:CreatorName="DESKTOP-CN4HQIK\XPC"
   DTS:DTSID="{1498405D-2AE4-4D1B-B861-2AB901DED824}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
   DTS:LocaleID="3082"
   DTS:ObjectName="Carga"
   DTS:PackageType="5"
-  DTS:VersionBuild="35"
-  DTS:VersionGUID="{172AF8EA-DA27-4FAD-A11B-8A9AC179C07F}">
+  DTS:VersionBuild="37"
+  DTS:VersionGUID="{05757EF7-5EBF-41E9-8A73-77F28AB546A2}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{6942A363-7CF8-4633-B2F2-38D511DA6C3A}"
-      DTS:ObjectName="localhost.LaTejarena_DW">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LaTejarena_DW;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Carga-{6942A363-7CF8-4633-B2F2-38D511DA6C3A}localhost.LaTejarena_DW;Auto Translate=False;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[localhost.LaTejarena_DW1]"
       DTS:CreationName="ADO.NET:Microsoft.Data.SqlClient.SqlConnection, Microsoft.Data.SqlClient, Version=5.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5"
@@ -36,18 +24,6 @@
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectionString="Data Source=localhost;Initial Catalog=LaTejarena_DW;Integrated Security=True;Encrypt=False;Trust Server Certificate=True;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}"
-      DTS:ObjectName="localhost.LaTejarena_OLTP">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost;Initial Catalog=LaTejarena_OLTP;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Carga-{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}localhost.LaTejarena_OLTP;Auto Translate=False;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -157,8 +133,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Cargar aplicacion_llamada.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerID="{6942A363-7CF8-4633-B2F2-38D511DA6C3A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -288,8 +264,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Cargar contexto_llamada.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerID="{6942A363-7CF8-4633-B2F2-38D511DA6C3A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -419,8 +395,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Cargar estado_llamada.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerID="{6942A363-7CF8-4633-B2F2-38D511DA6C3A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -550,8 +526,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Cargar extension.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerID="{6942A363-7CF8-4633-B2F2-38D511DA6C3A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -705,8 +681,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Cargar telefono_cliente.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerID="{6942A363-7CF8-4633-B2F2-38D511DA6C3A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -858,8 +834,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Obtener aplicacion_llamada.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerID="{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_OLTP]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -988,8 +964,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Obtener contexto_llamada.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerID="{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_OLTP]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1118,8 +1094,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Obtener estado_llamada.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerID="{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_OLTP]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1248,8 +1224,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Obtener extension.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerID="{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_OLTP]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1420,8 +1396,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar catalogos\Obtener telefono_cliente.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerID="{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_OLTP]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1657,8 +1633,8 @@
               <connections>
                 <connection
                   refId="Package\Cargar CDC Cliente\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerID="{6942A363-7CF8-4633-B2F2-38D511DA6C3A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1794,8 +1770,8 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
               <connections>
                 <connection
                   refId="Package\Cargar CDC Cliente\OLE DB Source.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerID="{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_OLTP]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1957,8 +1933,8 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
               <connections>
                 <connection
                   refId="Package\Cargar CDC Llamada\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_DW]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_DW]"
+                  connectionManagerID="{6942A363-7CF8-4633-B2F2-38D511DA6C3A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_DW]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -1978,7 +1954,7 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
                       lineageId="Package\Cargar CDC Llamada\OLE DB Source.Outputs[OLE DB Source Output].Columns[id_llamada]" />
                     <inputColumn
                       refId="Package\Cargar CDC Llamada\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[fecha]"
-                      cachedDataType="dbTimeStamp"
+                      cachedDataType="dbTimeStamp2"
                       cachedName="fecha"
                       externalMetadataColumnId="Package\Cargar CDC Llamada\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[fecha]"
                       lineageId="Package\Cargar CDC Llamada\OLE DB Source.Outputs[OLE DB Source Output].Columns[fecha]" />
@@ -2172,8 +2148,8 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
               <connections>
                 <connection
                   refId="Package\Cargar CDC Llamada\OLE DB Source.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
-                  connectionManagerRefId="Package.ConnectionManagers[localhost.LaTejarena_OLTP]"
+                  connectionManagerID="{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.LaTejarena_OLTP]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
@@ -2193,7 +2169,7 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Cargar CDC Llamada\OLE DB Source.Outputs[OLE DB Source Output].Columns[fecha]"
-                      dataType="dbTimeStamp"
+                      dataType="dbTimeStamp2"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Cargar CDC Llamada\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
@@ -2281,7 +2257,7 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
                       name="id_llamada" />
                     <externalMetadataColumn
                       refId="Package\Cargar CDC Llamada\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[fecha]"
-                      dataType="dbTimeStamp"
+                      dataType="dbTimeStamp2"
                       name="fecha" />
                     <externalMetadataColumn
                       refId="Package\Cargar CDC Llamada\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[id_estado_llamada]"
@@ -2329,7 +2305,7 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
                       name="id_llamada" />
                     <outputColumn
                       refId="Package\Cargar CDC Llamada\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[fecha]"
-                      dataType="dbTimeStamp"
+                      dataType="dbTimeStamp2"
                       lineageId="Package\Cargar CDC Llamada\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[fecha]"
                       name="fecha" />
                     <outputColumn
@@ -2537,25 +2513,45 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
       DTS:To="Package\Guardar FechaHasta" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
-<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
-<!--If you manually edit this section and make a mistake, you can delete it. -->
-<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
 <Objects
   Version="8">
-  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
   <Package
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="133.6,41.6"
+          Size="158,42"
+          Id="Package\Cargar catalogos"
+          TopLeft="156.858965788578,200.066665275428" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Cargar CDC Cliente"
+          TopLeft="146.410248410753,291.466664639844" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Cargar CDC Llamada"
+          TopLeft="146.666658653154,362.266664497985" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\Fecha final"
+          TopLeft="308.876908429846,2.60000009874493" />
+        <NodeLayout
+          Size="134,42"
           Id="Package\Fecha inicio"
           TopLeft="54.1666637071306,1.20000010848037" />
         <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\Fecha final"
-          TopLeft="308.876908429846,2.60000009874493" />
+          Size="175,42"
+          Id="Package\Guardar FechaHasta"
+          TopLeft="141.282043562741,442.666664706601" />
+        <NodeLayout
+          Size="145,51"
+          Id="Package\Truncar tablas"
+          TopLeft="156.602555546178,111.466666008367" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="187.766663707131,22.7000001036127">
@@ -2578,10 +2574,6 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="144.8,51.2"
-          Id="Package\Truncar tablas"
-          TopLeft="156.602555546178,111.466666008367" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="373.676908429846,44.2000000987449">
@@ -2616,10 +2608,6 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="157.6,41.6"
-          Id="Package\Cargar catalogos"
-          TopLeft="156.858965788578,200.066665275428" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="232.330760667378,162.666666008367">
@@ -2642,10 +2630,6 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\Cargar CDC Cliente"
-          TopLeft="146.410248410753,291.466664639844" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
           TopLeft="233.634607099666,241.666665275428">
@@ -2668,10 +2652,6 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="178.4,41.6"
-          Id="Package\Cargar CDC Llamada"
-          TopLeft="146.666658653154,362.266664497985" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
           TopLeft="233.738453531953,333.066664639844">
@@ -2694,10 +2674,6 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="175.2,41.6"
-          Id="Package\Guardar FechaHasta"
-          TopLeft="141.282043562741,442.666664706601" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
           TopLeft="232.374351107947,403.866664497985">
@@ -2729,103 +2705,67 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="163.2,41.6"
+          Size="163,42"
           Id="Package\Cargar catalogos\Obtener extension"
           TopLeft="218.76666507307,80.3333329415984" />
         <NodeLayout
-          Size="157.6,41.6"
-          Id="Package\Cargar catalogos\Cargar extension"
-          TopLeft="225.433331375486,177.399998933276" />
-        <EdgeLayout
-          Id="Package\Cargar catalogos.Paths[OLE DB Source Output]"
-          TopLeft="302.299998224278,121.933332941598">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,55.4666659916772"
-              Start="0,0"
-              End="0,47.9666659916772">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,47.9666659916772" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="192,41.6"
-          Id="Package\Cargar catalogos\Obtener telefono_cliente"
-          TopLeft="421.666656740838,82.0666662628783" />
-        <NodeLayout
-          Size="185.6,41.6"
-          Id="Package\Cargar catalogos\Cargar telefono_cliente"
-          TopLeft="419.166656877432,179.133332254556" />
-        <EdgeLayout
-          Id="Package\Cargar catalogos.Paths[OLE DB Source Output1]"
-          TopLeft="514.816656809135,123.666666262878">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,55.4666659916772"
-              Start="0,0"
-              End="0,47.9666659916772">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,47.9666659916772" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="192,41.6"
-          Id="Package\Cargar catalogos\Obtener estado_llamada"
-          TopLeft="650.16665715062,82.4666656481557" />
-        <NodeLayout
-          Size="186.4,41.6"
-          Id="Package\Cargar catalogos\Cargar estado_llamada"
-          TopLeft="647.666657287214,179.533331639833" />
-        <EdgeLayout
-          Id="Package\Cargar catalogos.Paths[OLE DB Source Output2]"
-          TopLeft="743.516657218917,124.066665648156">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,55.4666659916774"
-              Start="0,0"
-              End="0,47.9666659916774">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,47.9666659916774" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="200,41.6"
+          Size="200,42"
           Id="Package\Cargar catalogos\Obtener contexto_llamada"
           TopLeft="294.299992487332,254.733331567513" />
         <NodeLayout
-          Size="194.4,41.6"
+          Size="186,42"
+          Id="Package\Cargar catalogos\Cargar estado_llamada"
+          TopLeft="647.666657287214,179.533331639833" />
+        <NodeLayout
+          Size="192,42"
+          Id="Package\Cargar catalogos\Obtener estado_llamada"
+          TopLeft="650.16665715062,82.4666656481557" />
+        <NodeLayout
+          Size="186,42"
+          Id="Package\Cargar catalogos\Cargar telefono_cliente"
+          TopLeft="419.166656877432,179.133332254556" />
+        <NodeLayout
+          Size="192,42"
+          Id="Package\Cargar catalogos\Obtener telefono_cliente"
+          TopLeft="421.666656740838,82.0666662628783" />
+        <NodeLayout
+          Size="194,42"
           Id="Package\Cargar catalogos\Cargar contexto_llamada"
           TopLeft="291.799992623926,351.79999755919" />
+        <NodeLayout
+          Size="207,42"
+          Id="Package\Cargar catalogos\Obtener aplicacion_llamada"
+          TopLeft="537.433325911728,254.199999150236" />
+        <NodeLayout
+          Size="202,42"
+          Id="Package\Cargar catalogos\Cargar aplicacion_llamada"
+          TopLeft="534.933326048322,351.266665141914" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Cargar catalogos\Cargar extension"
+          TopLeft="225.433331375486,177.399998933276" />
+        <EdgeLayout
+          Id="Package\Cargar catalogos.Paths[OLE DB Source Output4]"
+          TopLeft="638.383325980025,295.799999150236">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,55.4666659916772"
+              Start="0,0"
+              End="0,47.9666659916772">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.9666659916772" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Cargar catalogos.Paths[OLE DB Source Output3]"
           TopLeft="391.649992555629,296.333331567513">
@@ -2848,17 +2788,53 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="207.2,41.6"
-          Id="Package\Cargar catalogos\Obtener aplicacion_llamada"
-          TopLeft="537.433325911728,254.199999150236" />
-        <NodeLayout
-          Size="201.6,41.6"
-          Id="Package\Cargar catalogos\Cargar aplicacion_llamada"
-          TopLeft="534.933326048322,351.266665141914" />
         <EdgeLayout
-          Id="Package\Cargar catalogos.Paths[OLE DB Source Output4]"
-          TopLeft="638.383325980025,295.799999150236">
+          Id="Package\Cargar catalogos.Paths[OLE DB Source Output2]"
+          TopLeft="743.516657218917,124.066665648156">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,55.4666659916774"
+              Start="0,0"
+              End="0,47.9666659916774">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.9666659916774" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Cargar catalogos.Paths[OLE DB Source Output1]"
+          TopLeft="514.816656809135,123.666666262878">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,55.4666659916772"
+              Start="0,0"
+              End="0,47.9666659916772">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.9666659916772" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Cargar catalogos.Paths[OLE DB Source Output]"
+          TopLeft="302.299998224278,121.933332941598">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -2895,46 +2871,7 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Cargar catalogos\Cargar extension">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Cargar catalogos\Obtener telefono_cliente">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Cargar catalogos\Cargar telefono_cliente">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Cargar catalogos\Obtener estado_llamada">
+    design-time-name="Package\Cargar catalogos\Obtener contexto_llamada">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -2960,7 +2897,33 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Cargar catalogos\Obtener contexto_llamada">
+    design-time-name="Package\Cargar catalogos\Obtener estado_llamada">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar catalogos\Cargar telefono_cliente">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar catalogos\Obtener telefono_cliente">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3011,17 +2974,30 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar catalogos\Cargar extension">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Cargar CDC Cliente">
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\Cargar CDC Cliente\OLE DB Source"
           TopLeft="84.9999987334013,72.9999989122152" />
         <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\Cargar CDC Cliente\OLE DB Destination"
           TopLeft="75.9999988675118,167.999997496605" />
         <EdgeLayout
@@ -3050,14 +3026,6 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Cargar CDC Cliente\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Cargar CDC Cliente\OLE DB Destination">
     <Properties>
       <Property>
@@ -3070,17 +3038,25 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar CDC Cliente\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Cargar CDC Llamada">
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\Cargar CDC Llamada\OLE DB Source"
           TopLeft="86.999998703599,66.9999990016222" />
         <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\Cargar CDC Llamada\OLE DB Destination"
           TopLeft="80.9999987930059,150.999997749925" />
         <EdgeLayout
@@ -3109,14 +3085,6 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Cargar CDC Llamada\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Cargar CDC Llamada\OLE DB Destination">
     <Properties>
       <Property>
@@ -3126,6 +3094,14 @@ IF @from_lsn IS NOT NULL AND @to_lsn IS NOT NULL AND @from_lsn &lt;= @to_lsn
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Cargar CDC Llamada\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

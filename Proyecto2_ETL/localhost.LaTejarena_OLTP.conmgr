@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.LaTejarena_OLTP"
+  DTS:DTSID="{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=LaTejarena_OLTP;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Carga-{12DB9B06-A0AF-4645-BBE3-3AF26E05C85D}localhost.LaTejarena_OLTP;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
